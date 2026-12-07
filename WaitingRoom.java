@@ -47,6 +47,7 @@ public class WaitingRoom {
             empty.acquire();
         }
         addToQueue(patient);
+        Hospital.log(patient.getName() + " entered the waiting room.");
     }
 
     private void addToQueue(Patient patient) throws InterruptedException {
