@@ -7,7 +7,7 @@ public class Hospital {
     private final TreatmentRoomManager roomManager;
     private final Doctor[] doctors;
     private final Patient[] patients;
-    
+
     private int treatedPatientsCount = 0;
     private final int totalPatients;
 
@@ -15,7 +15,7 @@ public class Hospital {
         this.numDoctors = numDoctors;
         this.numPatients = numPatients;
         this.totalPatients = numPatients;
-        
+
         this.waitingRoom = new WaitingRoom(capacity);
         this.roomManager = new TreatmentRoomManager();
         this.doctors = new Doctor[numDoctors];
@@ -34,11 +34,13 @@ public class Hospital {
     }
 
     public void startSimulation() {
-        StringBuilder arrivingMsg = new StringBuilder("Patients arriving: ");
+        Hospital.log("Patients arriving:");
+        StringBuilder arrivingMsg = new StringBuilder();
         for (int i = 0; i < numPatients; i++) {
-        arrivingMsg.append("P").append(i + 1).append(" ");
+            arrivingMsg.append("P").append(i + 1).append(" ");
         }
-        Hospital.log(arrivingMsg.toString());        
+        Hospital.log(arrivingMsg.toString().trim());
+
         for (int i = 0; i < numDoctors; i++) {
             doctors[i] = new Doctor(i + 1, waitingRoom, roomManager, this);
             doctors[i].start();
@@ -62,8 +64,7 @@ public class Hospital {
         for (int i = 0; i < numDoctors; i++) {
             doctors[i].interrupt();
         }
-        
-        // ننتظر الدكاترة يقفلوا خالص قبل ما نطبع النهاية
+
         for (int i = 0; i < numDoctors; i++) {
             try {
                 doctors[i].join();
@@ -78,19 +79,19 @@ public class Hospital {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        
+
         System.out.print("Waiting room capacity: ");
         int capacity = scanner.nextInt();
-        
+
         System.out.print("Number of doctors: ");
         int numDoctors = scanner.nextInt();
-        
+
         System.out.print("Number of patients: ");
         int numPatients = scanner.nextInt();
-        
+
         Hospital hospital = new Hospital(capacity, numDoctors, numPatients);
         hospital.startSimulation();
-        
+
         scanner.close();
     }
 }
